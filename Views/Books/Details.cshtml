@@ -1,0 +1,104 @@
+@model Book
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>@Model.Title</h1>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-md-4">Author:</dt>
+                        <dd class="col-md-8">
+                            @if (Model.Author != null)
+                            {
+                                <a href="@Url.Action("Index", new { authorId = Model.Author.Id })">
+                                    @Model.Author.FullName
+                                </a>
+                            }
+                        </dd>
+
+                        <dt class="col-md-4">Category:</dt>
+                        <dd class="col-md-8">
+                            @if (Model.Category != null)
+                            {
+                                <a href="@Url.Action("Index", new { categoryId = Model.Category.Id })">
+                                    @Model.Category.Name
+                                </a>
+                            }
+                        </dd>
+
+                        <dt class="col-md-4">ISBN:</dt>
+                        <dd class="col-md-8">@Model.ISBN</dd>
+
+                        <dt class="col-md-4">Publication Date:</dt>
+                        <dd class="col-md-8">@Model.PublicationDate?.ToString("MM/dd/yyyy")</dd>
+
+                        <dt class="col-md-4">Publisher:</dt>
+                        <dd class="col-md-8">@Model.Publisher</dd>
+
+                        <dt class="col-md-4">Description:</dt>
+                        <dd class="col-md-8">@Model.Description</dd>
+
+                        <dt class="col-md-4">Total Copies:</dt>
+                        <dd class="col-md-8">@Model.TotalCopies</dd>
+
+                        <dt class="col-md-4">Available Copies:</dt>
+                        <dd class="col-md-8">
+                            <span class="badge bg-@(Model.AvailableCopies > 0 ? "success" : "danger")">
+                                @Model.AvailableCopies
+                            </span>
+                        </dd>
+                    </dl>
+
+                    @if (Model.Loans != null && Model.Loans.Any())
+                    {
+                        <h5 class="mt-4">Loan History</h5>
+                        <table class="table table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Loan Date</th>
+                                    <th>Due Date</th>
+                                    <th>Return Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var loan in Model.Loans)
+                                {
+                                    <tr>
+                                        <td>@loan.Member?.FullName</td>
+                                        <td>@loan.LoanDate.ToString("MM/dd/yyyy")</td>
+                                        <td>@loan.DueDate.ToString("MM/dd/yyyy")</td>
+                                        <td>@(loan.ReturnDate?.ToString("MM/dd/yyyy") ?? "Not returned")</td>
+                                        <td>
+                                            <span class="badge bg-@(loan.Status == LibraryManagement.Models.LoanStatus.Returned ? "success" : loan.Status == LibraryManagement.Models.LoanStatus.Overdue ? "danger" : "warning")">
+                                                @loan.Status
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning me-2">
+                    <i class="bi bi-pencil"></i> Edit
+                </a>
+                <a href="@Url.Action("Delete", new { id = Model.Id })" class="btn btn-danger me-2">
+                    <i class="bi bi-trash"></i> Delete
+                </a>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Books
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

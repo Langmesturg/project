@@ -1,0 +1,18 @@
+@model LibraryManagement.Models.Member
+@{
+    ViewData["Title"] = "Delete Member";
+}
+
+<div class="container mt-4">
+    <h1>Delete Member</h1>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete <strong>@Model.FirstName @Model.LastName</strong>?
+    </div>
+
+    <form method="post" asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

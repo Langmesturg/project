@@ -1,0 +1,40 @@
+@model LibraryManagement.Models.Loan
+@{
+    ViewData["Title"] = "Return Book";
+}
+
+<div class="container mt-4">
+    <h1>Return Book</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-md-3">Book</dt>
+                <dd class="col-md-9">@Model.Book?.Title</dd>
+
+                <dt class="col-md-3">Member</dt>
+                <dd class="col-md-9">@Model.Member?.FullName</dd>
+
+                <dt class="col-md-3">Loan Date</dt>
+                <dd class="col-md-9">@Model.LoanDate.ToString("MM/dd/yyyy")</dd>
+
+                <dt class="col-md-3">Due Date</dt>
+                <dd class="col-md-9">@Model.DueDate.ToString("MM/dd/yyyy")</dd>
+
+                <dt class="col-md-3">Status</dt>
+                <dd class="col-md-9">@Model.Status</dd>
+            </dl>
+
+            <form method="post" asp-action="Return">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label class="form-label">Confirm return of this book?</label>
+                </div>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-success">Confirm Return</button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

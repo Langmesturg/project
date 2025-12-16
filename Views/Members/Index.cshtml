@@ -1,0 +1,46 @@
+@model IEnumerable<LibraryManagement.Models.Member>
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Members</h1>
+        <a href="@Url.Action("Create")" class="btn btn-primary">Add New Member</a>
+    </div>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by name or email" value="@ViewData["CurrentFilter"]" />
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var member in Model)
+            {
+                <tr>
+                    <td>@(member.FirstName + " " + member.LastName)</td>
+                    <td>@member.Email</td>
+                    <td>@member.PhoneNumber</td>
+                    <td>@(member.IsActive ? "Yes" : "No")</td>
+                    <td>
+                        <a href="@Url.Action("Details", new { id = member.Id })" class="btn btn-sm btn-info me-1">Details</a>
+                        <a href="@Url.Action("Edit", new { id = member.Id })" class="btn btn-sm btn-warning me-1">Edit</a>
+                        <a href="@Url.Action("Delete", new { id = member.Id })" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

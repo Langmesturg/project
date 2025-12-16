@@ -1,0 +1,108 @@
+@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Library Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Library Management System</h1>
+
+    <!-- Dashboard Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Books</h5>
+                    <h2>@ViewBag.TotalBooks</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Available Books</h5>
+                    <h2>@ViewBag.AvailableBooks</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Members</h5>
+                    <h2>@ViewBag.TotalMembers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Active Loans</h5>
+                    <h2>@ViewBag.ActiveLoans</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="@Url.Action("Create", "Books")" class="btn btn-primary me-2">Add New Book</a>
+                    <a href="@Url.Action("Create", "Members")" class="btn btn-secondary me-2">Add New Member</a>
+                    <a href="@Url.Action("Create", "Loans")" class="btn btn-success me-2">Issue Loan</a>
+                    <a href="@Url.Action("Index", "Loans")" class="btn btn-info">View All Loans</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Books -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recently Added Books</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>Category</th>
+                                        <th>Available Copies</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var book in Model)
+                                    {
+                                        <tr>
+                                            <td>@book.Title</td>
+                                            <td>@book.Author?.FullName</td>
+                                            <td>@book.Category?.Name</td>
+                                            <td>@book.AvailableCopies / @book.TotalCopies</td>
+                                            <td>
+                                                <a href="@Url.Action("Details", "Books", new { id = book.Id })" class="btn btn-sm btn-info">Details</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No books available in the library.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

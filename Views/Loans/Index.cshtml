@@ -1,0 +1,61 @@
+@model IEnumerable<LibraryManagement.Models.Loan>
+@{
+    ViewData["Title"] = "Loans";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Loans</h1>
+        <a href="@Url.Action("Create")" class="btn btn-primary">Create Loan</a>
+    </div>
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-4">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by book or member" value="@ViewData["CurrentFilter"]" />
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All statuses</option>
+                @foreach (var s in Enum.GetValues(typeof(LibraryManagement.Models.LoanStatus)).Cast<LibraryManagement.Models.LoanStatus>())
+                {
+                    <option value="@s" selected="@(ViewData["CurrentStatus"]?.ToString() == s.ToString())">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-outline-secondary" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Loan Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr>
+                    <td>@loan.Book?.Title</td>
+                    <td>@loan.Member?.FullName</td>
+                    <td>@loan.LoanDate.ToString("MM/dd/yyyy")</td>
+                    <td>@loan.DueDate.ToString("MM/dd/yyyy")</td>
+                    <td>@loan.Status</td>
+                    <td>
+                        <a href="@Url.Action("Details", new { id = loan.Id })" class="btn btn-sm btn-info me-1">Details</a>
+                        @if (loan.Status == LibraryManagement.Models.LoanStatus.Active)
+                        {
+                            <a href="@Url.Action("Return", new { id = loan.Id })" class="btn btn-sm btn-success">Return</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
